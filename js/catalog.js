@@ -12,7 +12,9 @@ R.tracks=[
   {id:'somatic',title:'Cancer genomics & somatic variants',short:'Somatic variants',blurb:'Tumour-normal calling with Mutect2, purity/ploidy, signatures, clonal architecture.'},
   {id:'ctdna',title:'ctDNA & liquid biopsy',short:'ctDNA / liquid biopsy',blurb:'UMIs and duplex consensus, ultra-low VAF calling, fragmentomics, MRD tracking.'},
   {id:'metagenomics',title:'Metagenomics (16S & shotgun)',short:'Metagenomics',blurb:'Amplicon ASVs with DADA2/QIIME2, shotgun profiling, MAG assembly and binning.'},
-  {id:'metatx',title:'Metatranscriptomics & pathogen profiling',short:'Metatranscriptomics',blurb:'Host and rRNA depletion, activity vs presence, unbiased pathogen detection with controls.'}]},
+  {id:'metatx',title:'Metatranscriptomics & pathogen profiling',short:'Metatranscriptomics',blurb:'Host and rRNA depletion, activity vs presence, unbiased pathogen detection with controls.'},
+  {id:'viralinfo',title:'Viral informatics & genomic surveillance',short:'Viral informatics',blurb:'Amplicon dropout, consensus calling, lineages, time trees, wastewater and virus discovery.'},
+  {id:'edna',title:'Biodiversity, eDNA & climate resilience',short:'eDNA & biodiversity',blurb:'Metabarcoding, detection probability, contamination control, genomic offset and SDMs.'}]},
  {id:'tx',title:'Transcriptomics',color:'var(--C)',desc:'Measuring RNA: bulk, single-cell and in its spatial context.',items:[
   {id:'rnaseq',short:'Bulk RNA-seq',blurb:'Design, alignment vs pseudo-alignment, counts, DESeq2, enrichment.'},
   {id:'scrna',short:'Single-cell RNA-seq',blurb:'Droplets, UMIs, QC, normalisation, clustering, annotation, integration, pseudobulk DE.'},
@@ -20,7 +22,8 @@ R.tracks=[
   {id:'smallrna',title:'Small RNA, lncRNA & isoforms',short:'Small RNA & isoforms',blurb:'miRNA-seq, alternative splicing, long-read isoform discovery.'},
   {id:'fusion',title:'Gene fusion detection',short:'Gene fusions',blurb:'Split reads and spanning pairs, Arriba/STAR-Fusion, artefacts, clinical reporting.'},
   {id:'ase',title:'Allele-specific expression & RNA editing',short:'ASE & RNA editing',blurb:'Mapping bias and WASP, haplotype counting, beta-binomial tests, A-to-I editing.'},
-  {id:'deconv',title:'Cell-type deconvolution',short:'Deconvolution',blurb:'Signature matrices, CIBERSORTx/MuSiC, benchmarking, composition-adjusted DE.'}]},
+  {id:'deconv',title:'Cell-type deconvolution',short:'Deconvolution',blurb:'Signature matrices, CIBERSORTx/MuSiC, benchmarking, composition-adjusted DE.'},
+  {id:'epitrans',title:'Epitranscriptomics & direct RNA modification',short:'Epitranscriptomics',blurb:'m⁶A and friends, MeRIP against input, chemical stoichiometry, nanopore direct RNA.'}]},
  {id:'epi',title:'Epigenomics & chromatin',color:'var(--G)',desc:'Where proteins bind, which DNA is open, which is methylated, and how the genome folds.',items:[
   {id:'chipatac',short:'ChIP-seq & ATAC-seq',blurb:'Fragment shift, Tn5, peak calling, FRiP, TSS enrichment, IDR, differential binding, motifs.'},
   {id:'methyl',title:'DNA methylation (WGBS, EM-seq, arrays)',short:'DNA methylation',blurb:'Bisulfite conversion, Bismark, DMRs, nanopore 5mC calling.'},
@@ -34,7 +37,8 @@ R.tracks=[
   {id:'localization',title:'Subcellular localisation & secretomics',short:'Localisation & secretome',blurb:'Sequence prediction, LOPIT spatial proteomics, proximity labelling, secretome and EVs.'},
   {id:'structprot',title:'Structural proteomics',short:'Structural proteomics',blurb:'HDX-MS, XL-MS, LiP-MS, thermal profiling, and reading AlphaFold confidence properly.'},
   {id:'glycomics',title:'Glycomics & glycoproteomics',short:'Glycomics',blurb:'Released glycans vs intact glycopeptides, oxonium ions, composition vs structure.'},
-  {id:'immunopep',title:'Immunopeptidomics',short:'Immunopeptidomics',blurb:'HLA elution, non-enzymatic search and its FDR problem, motif deconvolution.'}]},
+  {id:'immunopep',title:'Immunopeptidomics',short:'Immunopeptidomics',blurb:'HLA elution, non-enzymatic search and its FDR problem, motif deconvolution.'},
+  {id:'crosstalk',title:'PTM crosstalk',short:'PTM crosstalk',blurb:'Modes of interplay, why tryptic peptides hide it, middle-down and top-down, multi-PTM FDR.'}]},
  {id:'metab',title:'Metabolomics & small molecules',color:'var(--G)',desc:'Measuring the small-molecule layer: metabolites, lipids, fluxes and chemical exposures.',items:[
   {id:'lcmsmet',title:'LC-MS metabolomics',short:'LC-MS metabolomics',blurb:'Feature detection with XCMS/MZmine, annotation levels, GNPS molecular networking.'},
   {id:'gcms',title:'GC-MS metabolomics',short:'GC-MS metabolomics',blurb:'Derivatisation, EI spectra, retention indices, library matching, deconvolution.'},
@@ -55,7 +59,12 @@ R.tracks=[
   {id:'immuno',title:'Immunoinformatics: epitope prediction & cell-therapy analysis',short:'Immunoinformatics',blurb:'HLA typing, binding prediction, neoantigens, population coverage, product scRNA/TCR analysis.'}]},
  {id:'phen',title:'Phenotypes & imaging',color:'var(--A)',desc:'Measuring traits and images quantitatively, and linking them back to molecular data.',items:[
   {id:'phenomics',title:'Phenomics & high-throughput phenotyping',short:'Phenomics',blurb:'Imaging and sensor platforms, image pipelines, variance components, heritability and G×E.'},
-  {id:'radiomics',title:'Radiomics & radiogenomics',short:'Radiomics',blurb:'IBSI extraction, feature reliability, scanner harmonisation, honest validation.'}]},
+  {id:'radiomics',title:'Radiomics & radiogenomics',short:'Radiomics',blurb:'IBSI extraction, feature reliability, scanner harmonisation, honest validation.'},
+  {id:'neuroinfo',title:'Neuroinformatics & connectomics',short:'Neuroinformatics',blurb:'Connectivity across scales, parcellations, graph nulls, reliability, imaging transcriptomics.'}]},
+ {id:'ai',title:'AI & modelling',color:'var(--C)',desc:'Pretrained models, in-silico cells and computational design — with the evaluation practices that keep them honest.',items:[
+  {id:'llmbio',title:'Foundation models & LLMs in biology',short:'Foundation models',blurb:'Sequence, cell and multimodal paradigms; embeddings, LoRA, and homology-aware evaluation.'},
+  {id:'virtualcell',title:'Virtual cells & perturbation modelling',short:'Virtual cells',blurb:'Mechanistic vs learned models, Perturb-seq, and the baselines most benchmarks forget.'},
+  {id:'drugdiscovery',title:'AI-driven drug discovery & CADD',short:'AI drug discovery',blurb:'Virtual screening, decoy bias, docking vs free energy, generative design, applicability domain.'}]},
  {id:'pipe',title:'Pipelines & integration',color:'var(--ink)',desc:'Making analyses reproducible and combining layers of omics data.',items:[
   {id:'nextflow',short:'Nextflow pipelines',blurb:'Processes, channels, operators, configs, containers, nf-core and nf-test.'},
   {id:'multiomics',title:'Multi-omics integration',short:'Multi-omics integration',blurb:'MOFA+, DIABLO, WNN, network approaches; matched vs unmatched designs.'}]}
@@ -73,7 +82,10 @@ R.paths=[
  {t:'Proteins in context',d:'Beyond abundance: where proteins are, what they bind, what they look like.',ids:['proteomics','localization','ppi','structprot','glycomics']},
  {t:'Small molecules end to end',d:'Metabolites, lipids, fluxes and chemical exposure.',ids:['lcmsmet','lipidomics','fluxtrace','fba','exposomics']},
  {t:'Immunology & antigens',d:'What is presented, what is recognised, and what a cell product contains.',ids:['immunopep','immuno','scrna','deconv']},
- {t:'Phenotype to genotype',d:'Measuring traits at scale and linking them back to molecular data.',ids:['phenomics','stats','mlomics','radiomics']}
+ {t:'Phenotype to genotype',d:'Measuring traits at scale and linking them back to molecular data.',ids:['phenomics','stats','mlomics','radiomics']},
+ {t:'Pathogen genomics',d:'Surveillance, consensus genomes, phylogenetics and discovery.',ids:['viralinfo','metatx','metagenomics','immuno']},
+ {t:'Machine learning done honestly',d:'Foundation models, perturbation prediction and drug design, with leakage-free evaluation.',ids:['stats','mlomics','llmbio','virtualcell','drugdiscovery']},
+ {t:'RNA beyond expression',d:'Modifications, editing, isoforms and allelic effects.',ids:['rnaseq','epitrans','ase','smallrna']}
 ];
 const S={sat:'Satam et al. 2023 review',abe:'awesome-bioinformatics-education',mon:'Monash learning links',wcs:'WCS NGS course',hbc:'HBC training',qd:'QuaDBio lab',ext:'course editors'};
 R.resources=[
@@ -212,6 +224,38 @@ R.resources=[
  ['PyRadiomics','https://pyradiomics.readthedocs.io/','IBSI-aligned radiomic feature extraction.','Radiomics','ext'],
  ['IBSI','https://theibsi.github.io/','Image biomarker standardisation and reference values.','Radiomics','ext'],
  ['The Cancer Imaging Archive','https://www.cancerimagingarchive.net/','Public imaging collections matched to molecular data.','Radiomics','ext'],
- ['Radiomics Quality Score','https://www.radiomics.world/rqs','Checklist for assessing radiomics studies.','Radiomics','ext']
+ ['Radiomics Quality Score','https://www.radiomics.world/rqs','Checklist for assessing radiomics studies.','Radiomics','ext'],
+ ['Nextstrain','https://nextstrain.org/','Real-time phylodynamic analysis and visualisation.','Viral','ext'],
+ ['Nextclade','https://clades.nextstrain.org/','Clade assignment, QC and mutation calling for viral genomes.','Viral','ext'],
+ ['ARTIC network','https://artic.network/','Amplicon protocols and viral sequencing SOPs.','Viral','ext'],
+ ['nf-core/viralrecon','https://nf-co.re/viralrecon','Reproducible viral amplicon and metagenomic pipeline.','Pipelines','ext'],
+ ['Freyja','https://github.com/andersen-lab/Freyja','Lineage deconvolution for wastewater surveillance.','Viral','ext'],
+ ['Decoding PTM crosstalk (MCP 2021)','https://doi.org/10.1016/j.mcpro.2021.100129','Leutert, Entwisle & Villén — the reference review on PTM interplay.','Proteomics','abe'],
+ ['PTMcode','https://ptmcode.embl.de/','Predicted intra- and inter-protein PTM crosstalk.','Proteomics','ext'],
+ ['MODOMICS','https://genesilico.pl/modomics/','Database of RNA modifications and their pathways.','Epitranscriptomics','ext'],
+ ['exomePeak2','https://bioconductor.org/packages/exomePeak2/','MeRIP peak calling and differential methylation.','Epitranscriptomics','ext'],
+ ['Nanocompore','https://nanocompore.rna.rocks/','Comparison-based RNA modification detection from direct RNA.','Epitranscriptomics','ext'],
+ ['m6anet','https://m6anet.readthedocs.io/','m⁶A detection from nanopore signal.','Epitranscriptomics','ext'],
+ ['BIDS','https://bids.neuroimaging.io/','Brain imaging data structure standard.','Neuroinformatics','ext'],
+ ['Neurodata Without Borders','https://www.nwb.org/','Standard for neurophysiology data.','Neuroinformatics','ext'],
+ ['fMRIPrep','https://fmriprep.org/','Robust versioned fMRI preprocessing.','Neuroinformatics','ext'],
+ ['netneurotools','https://netneurotools.readthedocs.io/','Spatial null models for brain networks.','Neuroinformatics','ext'],
+ ['Allen Brain Map','https://portal.brain-map.org/','Connectivity, expression and cell-type atlases.','Neuroinformatics','ext'],
+ ['DADA2','https://benjjneb.github.io/dada2/','Amplicon denoising to exact sequence variants.','Biodiversity','ext'],
+ ['BOLD Systems','https://www.boldsystems.org/','DNA barcode reference library.','Biodiversity','ext'],
+ ['decontam','https://benjjneb.github.io/decontam/','Statistical identification of contaminant sequences.','Biodiversity','ext'],
+ ['unmarked','https://cran.r-project.org/package=unmarked','Occupancy models with imperfect detection.','Biodiversity','ext'],
+ ['GBIF','https://www.gbif.org/','Global biodiversity occurrence records.','Biodiversity','ext'],
+ ['Foundation models in omics (Brief Bioinform 2026)','https://doi.org/10.1093/bib/bbag439','Survey of sequence-, cell- and multi-omics-centric foundation models.','AI','abe'],
+ ['ESM','https://github.com/facebookresearch/esm','Protein language models and embeddings.','AI','ext'],
+ ['ProteinGym','https://proteingym.org/','Variant-effect benchmark against deep mutational scans.','AI','ext'],
+ ['Hugging Face PEFT','https://huggingface.co/docs/peft','LoRA and parameter-efficient fine-tuning.','AI','ext'],
+ ['Open Problems','https://openproblems.bio/','Community single-cell benchmarks with strong baselines.','AI','ext'],
+ ['scPerturb','http://projects.sanderlab.org/scperturb/','Harmonised single-cell perturbation datasets.','AI','ext'],
+ ['PerturBench','https://github.com/altoslabs/perturbench','Perturbation prediction benchmarking with baselines.','AI','ext'],
+ ['Therapeutics Data Commons','https://tdcommons.ai/','Standardised datasets and splits for drug-discovery ML.','Drug discovery','ext'],
+ ['RDKit','https://www.rdkit.org/','Cheminformatics toolkit.','Drug discovery','ext'],
+ ['OpenFE','https://openfree.energy/','Open free-energy calculation workflows.','Drug discovery','ext'],
+ ['AiZynthFinder','https://github.com/MolecularAI/aizynthfinder','Retrosynthesis planning for synthesisability.','Drug discovery','ext']
 ].map(([t,u,d,topic,src])=>({t,u,d,topic,src:S[src]}));
 })();
