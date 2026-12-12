@@ -192,6 +192,7 @@ R.moduleSections = m => { const s=[{id:'overview',title:'Overview'}];
   if(m.workflow) s.push({id:'workflow',title:'Workflow'});
   if(m.code) s.push({id:'code',title:'Hands-on code'});
   if(m.sim) s.push({id:'lab',title:'Interactive lab'});
+  if(m.practice) s.push({id:'practice',title:"Do's & don'ts"});
   if(m.pitfalls) s.push({id:'pitfalls',title:'Pitfalls & QC'});
   if(m.quiz) s.push({id:'quiz',title:'Quiz'});
   if(m.resources) s.push({id:'resources',title:'Go further'});
@@ -215,7 +216,16 @@ R.renderModule = (view, m)=>{
     ${m.workflow?`<section class="sec" id="s-workflow"><h2>${esc(m.workflow.title||'End-to-end workflow')}</h2><p class="prose">${m.workflow.intro||'Press play to watch data move through each stage, or click any step to read what happens there.'}</p><div id="wfhost"></div>${doneBtn(m.id+':workflow')}</section>`:''}
     ${m.code?`<section class="sec" id="s-code"><h2>Hands-on code</h2><p class="prose">${m.codeIntro||'Annotated commands you can adapt. Paths and sample names are examples.'}</p>${m.code.map(R.codeBlock).join('')}${doneBtn(m.id+':code')}</section>`:''}
     ${m.sim?`<section class="sec" id="s-lab"><h2>${esc(m.simTitle||'Interactive lab')}</h2>${m.simIntro?`<p class="prose">${m.simIntro}</p>`:''}<div class="sim" data-sim="${m.sim}"></div>${doneBtn(m.id+':lab')}</section>`:''}
-    ${m.pitfalls?`<section class="sec" id="s-pitfalls"><h2>Pitfalls & quality control</h2><div class="pit">${m.pitfalls.map(p=>`<div class="pitem"><h4>${p.t}</h4><p>${p.d}</p></div>`).join('')}</div>${doneBtn(m.id+':pitfalls')}</section>`:''}
+    ${m.practice?`<section class="sec" id="s-practice"><h2>Do's, don'ts and how to recover</h2>
+      ${m.practice.intro?`<p class="prose">${m.practice.intro}</p>`:''}
+      <div class="dd">
+        <div class="dd-col dd-do"><h3><span aria-hidden="true">✓</span> Do</h3><ul>${(m.practice.dos||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="dd-col dd-dont"><h3><span aria-hidden="true">✕</span> Don't</h3><ul>${(m.practice.donts||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>
+      ${(m.practice.recovery||[]).length?`<h3 class="dd-h">When it goes wrong</h3><div class="tbl"><table class="stack rec"><thead><tr><th>What you see</th><th>What it usually is</th><th>How to fix it</th></tr></thead><tbody>${m.practice.recovery.map(r=>`<tr><td data-l="Symptom"><b>${r.s}</b></td><td data-l="Cause">${r.c}</td><td data-l="Fix">${r.f}</td></tr>`).join('')}</tbody></table></div>`:''}
+      ${m.practice.rules?`<div class="key dd-key">${m.practice.rules}</div>`:''}
+      ${doneBtn(m.id+':practice')}</section>`:''}
+    ${m.pitfalls?`<section class="sec" id="s-pitfalls"><h2>Pitfalls & quality control</h2><div class="pit">${m.pitfalls.map(p=>`<div class="pitem"><h4>${p.t}</h4><p>${p.d}</p>${p.why?`<p class="pw"><b>Why it happens:</b> ${p.why}</p>`:''}${p.spot?`<p class="pw"><b>How to spot it:</b> ${p.spot}</p>`:''}${p.fix?`<p class="pf"><b>Fix:</b> ${p.fix}</p>`:''}</div>`).join('')}</div>${doneBtn(m.id+':pitfalls')}</section>`:''}
     ${m.quiz?`<section class="sec" id="s-quiz"><h2>Check your understanding</h2><div id="qzhost"></div></section>`:''}
     ${m.resources?`<section class="sec" id="s-resources"><h2>Go further</h2><ul class="res">${m.resources.map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>${r.d?` <span class="tag">— ${esc(r.d)}</span>`:''}</li>`).join('')}</ul>${doneBtn(m.id+':resources')}</section>`:''}
     <div class="nextmod">${R.nextModuleLink(m)}</div>

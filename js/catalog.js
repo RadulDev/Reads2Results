@@ -61,6 +61,9 @@ R.tracks=[
   {id:'phenomics',title:'Phenomics & high-throughput phenotyping',short:'Phenomics',blurb:'Imaging and sensor platforms, image pipelines, variance components, heritability and G×E.'},
   {id:'radiomics',title:'Radiomics & radiogenomics',short:'Radiomics',blurb:'IBSI extraction, feature reliability, scanner harmonisation, honest validation.'},
   {id:'neuroinfo',title:'Neuroinformatics & connectomics',short:'Neuroinformatics',blurb:'Connectivity across scales, parcellations, graph nulls, reliability, imaging transcriptomics.'}]},
+ {id:'mdsimtrack',title:'Molecular simulation',color:'var(--G)',desc:'Atomistic simulation of proteins and complexes, and the free energies you can extract from it.',items:[
+  {id:'mdsim',title:'Molecular dynamics with GROMACS',short:'MD with GROMACS',blurb:'Protein and protein–ligand setup step by step, mdp files, equilibration, PBC fixes, sampling.'},
+  {id:'freeenergy',title:'Free energy: FEL, umbrella sampling and FEP',short:'Free energy methods',blurb:'Landscapes and their artefacts, PMF by WHAM, alchemical FEP/TI with MBAR, MM/PBSA.'}]},
  {id:'ai',title:'AI & modelling',color:'var(--C)',desc:'Pretrained models, in-silico cells and computational design — with the evaluation practices that keep them honest.',items:[
   {id:'llmbio',title:'Foundation models & LLMs in biology',short:'Foundation models',blurb:'Sequence, cell and multimodal paradigms; embeddings, LoRA, and homology-aware evaluation.'},
   {id:'virtualcell',title:'Virtual cells & perturbation modelling',short:'Virtual cells',blurb:'Mechanistic vs learned models, Perturb-seq, and the baselines most benchmarks forget.'},
@@ -85,6 +88,7 @@ R.paths=[
  {t:'Phenotype to genotype',d:'Measuring traits at scale and linking them back to molecular data.',ids:['phenomics','stats','mlomics','radiomics']},
  {t:'Pathogen genomics',d:'Surveillance, consensus genomes, phylogenetics and discovery.',ids:['viralinfo','metatx','metagenomics','immuno']},
  {t:'Machine learning done honestly',d:'Foundation models, perturbation prediction and drug design, with leakage-free evaluation.',ids:['stats','mlomics','llmbio','virtualcell','drugdiscovery']},
+ {t:'Simulation to free energy',d:'Build a system, simulate it, and get a number with error bars.',ids:['structprot','mdsim','freeenergy','drugdiscovery']},
  {t:'RNA beyond expression',d:'Modifications, editing, isoforms and allelic effects.',ids:['rnaseq','epitrans','ase','smallrna']}
 ];
 const S={sat:'Satam et al. 2023 review',abe:'awesome-bioinformatics-education',mon:'Monash learning links',wcs:'WCS NGS course',hbc:'HBC training',qd:'QuaDBio lab',ext:'course editors'};
@@ -256,6 +260,17 @@ R.resources=[
  ['Therapeutics Data Commons','https://tdcommons.ai/','Standardised datasets and splits for drug-discovery ML.','Drug discovery','ext'],
  ['RDKit','https://www.rdkit.org/','Cheminformatics toolkit.','Drug discovery','ext'],
  ['OpenFE','https://openfree.energy/','Open free-energy calculation workflows.','Drug discovery','ext'],
- ['AiZynthFinder','https://github.com/MolecularAI/aizynthfinder','Retrosynthesis planning for synthesisability.','Drug discovery','ext']
+ ['AiZynthFinder','https://github.com/MolecularAI/aizynthfinder','Retrosynthesis planning for synthesisability.','Drug discovery','ext'],
+ ['GROMACS manual','https://manual.gromacs.org/','Reference manual and the full mdp option list.','Simulation','ext'],
+ ['Lemkul GROMACS tutorials','http://www.mdtutorials.com/gmx/','Protein, protein–ligand and umbrella sampling walkthroughs.','Simulation','abe'],
+ ['CHARMM-GUI','https://www.charmm-gui.org/','Guided system building including membranes and glycans.','Simulation','ext'],
+ ['CGenFF / ParamChem','https://cgenff.com/','CHARMM general force field parameters with penalty scores.','Simulation','ext'],
+ ['ACPYPE','https://github.com/alanwilter/acpype','AmberTools topologies converted for GROMACS.','Simulation','ext'],
+ ['MDAnalysis','https://www.mdanalysis.org/','Scriptable trajectory analysis in Python.','Simulation','ext'],
+ ['PLUMED','https://www.plumed.org/','Metadynamics, collective variables and enhanced sampling.','Simulation','ext'],
+ ['alchemlyb','https://alchemlyb.readthedocs.io/','MBAR/BAR analysis with equilibration detection.','Simulation','ext'],
+ ['pymbar','https://pymbar.readthedocs.io/','Reference MBAR implementation.','Simulation','ext'],
+ ['gmx_MMPBSA','https://valdes-tresanco-ms.github.io/gmx_MMPBSA/','MM/PBSA and MM/GBSA for GROMACS trajectories.','Simulation','ext'],
+ ['LiveCoMS best practices','https://livecomsjournal.org/','Community best-practice articles for MD and free energy.','Simulation','abe']
 ].map(([t,u,d,topic,src])=>({t,u,d,topic,src:S[src]}));
 })();
